@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102A43">
+<title>ENER-CHI LEARN — Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#17212b;font:16px Arial,sans-serif}
+header{background:#102a43;color:white;padding:18px 20px;font-weight:bold;letter-spacing:.5px}
+main{padding:16px;max-width:760px;margin:auto;padding-bottom:90px}
+.hero{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:22px;border-radius:18px}
+.hero small{color:#e0b94e;font-weight:bold}.hero h1{font-size:24px;line-height:1.2}
+.card{background:white;border-radius:13px;padding:16px;margin:10px 0;box-shadow:0 2px 8px #102a4310}
+button{border:0;background:#1769aa;color:white;padding:11px 14px;border-radius:9px;font-size:15px}
+.secondary{background:#e6edf5;color:#102a43}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 4px;box-shadow:0 -2px 12px #0001}
+nav button{background:white;color:#102a43;padding:8px}
+.muted{color:#64748b;font-size:14px}.choice{display:block;width:100%;text-align:left;margin:8px 0;background:#e6edf5;color:#102a43}
+</style></head>
+<body>
+<header>ENER-CHI LEARN</header><main id="app"></main>
+<nav><button onclick="home()">Home</button><button onclick="levelsPage()">Learn</button><button onclick="quizPage()">Practice</button><button onclick="aboutPage()">About</button></nav>
+<script>
+const data=[
+{name:"Primary Education",sub:"Foundational learning",subjects:[
+["Mathematics","Numbers, basic operations and shapes",["Whole numbers are used for counting and ordering.","Addition combines quantities; subtraction finds the difference.","Multiplication is repeated addition, while division shares into equal groups."]],
+["English Language","Reading, writing and communication",["A sentence expresses a complete thought.","A noun names a person, place, animal or thing.","A verb tells an action or state of being."]],
+["Basic Science","Explore the natural world",["Living things need resources such as water, air and nutrients.","Plants use sunlight, water and carbon dioxide to make food."]]]},
+{name:"Secondary Education",sub:"JSS and SSS learning",subjects:[
+["Mathematics","Algebra, geometry and statistics",["An algebraic expression combines numbers, variables and operations.","The area of a rectangle is length multiplied by width."]],
+["Biology","Living organisms and life processes",["The cell is the basic structural and functional unit of life.","Photosynthesis converts light energy into chemical energy stored in glucose."]],
+["English Language","Grammar, comprehension and composition",["A paragraph develops one main idea with supporting details.","Plan, draft, revise and proofread written work."]],
+["Basic Technology","Materials, tools and technology",["Technology applies knowledge and skills to solve practical problems."]]]},
+{name:"Tertiary Education",sub:"College and university study",subjects:[
+["Study Skills","Research, note-taking and academic writing",["Begin research by defining a focused question.","Evaluate sources for authority, relevance, accuracy and date."]],
+["Computer Studies","Digital literacy and computing concepts",["Hardware refers to the physical parts of a computer.","Software consists of programs and instructions used by a computer."]],
+["Entrepreneurship","Business ideas and planning",["A business idea should address a real customer need.","A simple budget lists expected costs, income and cash needs."]]]}
+];
+const app=document.getElementById('app');
+function home(){app.innerHTML=`<section class="hero"><small>LEARN • PRACTISE • GROW</small><h1>Knowledge for every stage of learning</h1><p>Explore study materials for primary, secondary and tertiary education.</p></section><h2>Choose your learning level</h2>${data.map((x,i)=>`<div class="card"><h3>${x.name}</h3><p class="muted">${x.sub} · ${x.subjects.length} sample subjects</p><button onclick="levelPage(${i})">Explore subjects</button></div>`).join('')}`}
+function levelsPage(){home()}
+function levelPage(i){let x=data[i];app.innerHTML=`<button class="secondary" onclick="home()">← Back</button><h2>${x.name}</h2>${x.subjects.map((s,j)=>`<div class="card"><h3>${s[0]}</h3><p class="muted">${s[1]}</p><button onclick="lessonPage(${i},${j})">Open lessons</button></div>`).join('')}`}
+function lessonPage(i,j){let s=data[i].subjects[j];app.innerHTML=`<button class="secondary" onclick="levelPage(${i})">← Back</button><h2>${s[0]}</h2><p class="muted">${s[1]}</p>${s[2].map((l,k)=>`<div class="card"><b>Lesson ${k+1}</b><p>${l}</p></div>`).join('')}`}
+let qi=0,score=0,chosen=-1;
+const qs=[["Which is a primary source of light for Earth?",["Moon","Sun","Mirror","Book"],1],["What is 9 multiplied by 7?",["54","56","63","72"],2],["Which computer part carries out instructions?",["CPU","Monitor","Keyboard","Speaker"],0]];
+function quizPage(){qi=0;score=0;showQ()}
+function showQ(){if(qi>=qs.length){app.innerHTML=`<div class="card"><h2>Practice complete</h2><p>You scored ${score} out of ${qs.length}.</p><button onclick="quizPage()">Try again</button></div>`;return}
+let q=qs[qi];chosen=-1;app.innerHTML=`<h2>Quick practice</h2><p class="muted">Question ${qi+1} of ${qs.length}</p><div class="card"><h3>${q[0]}</h3>${q[1].map((v,i)=>`<button class="choice" onclick="pick(${i},this)">${v}</button>`).join('')}<button onclick="nextQ()">Next</button></div>`}
+function pick(i,b){chosen=i;document.querySelectorAll('.choice').forEach(x=>x.style.outline='none');b.style.outline='2px solid #1769aa'}
+function nextQ(){if(chosen<0){alert('Choose an answer first.');return}if(chosen===qs[qi][2])score++;qi++;showQ()}
+function aboutPage(){app.innerHTML=`<div class="card"><h2>About ENER-CHI LEARN</h2><p>ENER-CHI LEARN is an educational learning project designed to organise study materials, subject lessons and practice questions for learners at different stages of education.</p><b>Publisher: ENER-CHI</b><p class="muted">This is an early preview with sample content. A privacy policy and reviewed curriculum materials are needed before public release.</p></div>`}
+home();
+</script></body></html>
